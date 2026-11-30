@@ -15,7 +15,10 @@ let package = Package(
     targets: [
         .target(
             name: "TTTAttributedLabel",
-            path: "TTTAttributedLabel"
+            path: "TTTAttributedLabel",
+            // Required for Xcode to generate a module map for the target. Without it, app
+            // targets importing the module fail with "Unable to find module dependency".
+            publicHeadersPath: "."
         )
     ]
 )

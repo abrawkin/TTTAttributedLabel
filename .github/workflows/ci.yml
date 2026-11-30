@@ -83,6 +83,58 @@ jobs:
             build/Logs/Test
           if-no-files-found: ignore
 
+  spm:
+    name: Swift Package Manager
+    runs-on: macos-15
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Build a Swift consumer of the package
+        run: |
+          set -euo pipefail
+
+          CONSUMER="$RUNNER_TEMP/spm-smoke"
+          mkdir -p "$CONSUMER/Sources/SPMSmoke"
+
+          cat > "$CONSUMER/Package.swift" <<EOF
+          // swift-tools-version:5.3
+          import PackageDescription
+
+          let package = Package(
+              name: "SPMSmoke",
+              platforms: [.iOS(.v12)],
+              dependencies: [
+                  .package(name: "TTTAttributedLabel", path: "$GITHUB_WORKSPACE")
+              ],
+              targets: [
+                  .target(
+                      name: "SPMSmoke",
+                      dependencies: [
+                          .product(name: "TTTAttributedLabel", package: "TTTAttributedLabel")
+                      ]
+                  )
+              ]
+          )
+          EOF
+
+          cat > "$CONSUMER/Sources/SPMSmoke/main.swift" <<'EOF'
+          import TTTAttributedLabel
+          import UIKit
+
+          let label = TTTAttributedLabel(frame: CGRect(x: 0, y: 0, width: 100, height: 44))
+          label.text = "Swift Package Manager"
+          _ = label
+          EOF
+
+          cd "$CONSUMER"
+          xcodebuild \
+            -scheme SPMSmoke \
+            -destination "generic/platform=iOS Simulator" \
+            build
+
   lint:
     name: Podspec Lint
     runs-on: macos-15
