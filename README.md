@@ -57,6 +57,20 @@ As of version 1.10.0, `TTTAttributedLabel` supports VoiceOver through the  `UIAc
 pod 'TTTAttributedLabel'
 ```
 
+### Swift Package Manager
+
+In Xcode, select **File ▸ Add Package Dependencies…** and enter the repository URL:
+
+```text
+https://github.com/abrawkin/TTTAttributedLabel.git
+```
+
+Or add the following to the `dependencies` array in your `Package.swift`:
+
+```swift
+.package(url: "https://github.com/abrawkin/TTTAttributedLabel.git", from: "2.1.2")
+```
+
 ## Usage
 
 `TTTAttributedLabel` can display both plain and attributed text: just pass an `NSString` or `NSAttributedString` to the `setText:` setter. Never assign to the `attributedText` property.
