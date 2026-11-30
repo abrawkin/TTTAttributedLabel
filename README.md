@@ -68,7 +68,7 @@ https://github.com/abrawkin/TTTAttributedLabel.git
 Or add the following to the `dependencies` array in your `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/abrawkin/TTTAttributedLabel.git", from: "2.1.2")
+.package(url: "https://github.com/abrawkin/TTTAttributedLabel.git", from: "2.1.3")
 ```
 
 ## Usage
